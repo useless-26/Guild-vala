@@ -1,0 +1,24 @@
+{
+  "admin": {
+    "password": "9a3b021c6419d5b069a3e2d6f76467d6d80455f8d9bd8f02792ee1239b7e51de",
+    "is_admin": true,
+    "credits": 999989,
+    "guilds": [],
+    "created": 1798481890.1293347
+  },
+  "sonai812716": {
+    "password": "c7d844835da9cb98149999733e2900c729548e5a2b87e6df6cfa5d93743f3d54",
+    "is_admin": false,
+    "credits": 198,
+    "guilds": [
+      {
+        "guild_id": "3047372808",
+        "clan_id": "3047372808",
+        "count": 2,
+        "region": "IND",
+        "at": 1798482382.7448797
+      }
+    ],
+    "created": 1798481890.1956744
+  }
+}
