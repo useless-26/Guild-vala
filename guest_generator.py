@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-SPIDER BR RANK GLORY — Full Compatible SPIDER Guest Generator + Bio & 7-Step Equip
-- 100% backward-compatible with SPIDER app.py (all original Config, helper
+MASTER BR RANK GLORY — Full Compatible MASTER Guest Generator + Bio & 7-Step Equip
+- 100% backward-compatible with MASTER app.py (all original Config, helper
   functions, and GarenaClient methods preserved)
 - Exact Region Client URLs:
     * IND / IN               -> https://clientbp.freefireind.in
     * BR / NA / US / SAC     -> https://client.us.freefiremobile.com
     * BD & Others            -> https://clientbp.ppmainecoonghj.com
-- SPIDER Gen Core : 2-step OB56 MajorRegister + MajorLogin + ChooseRegion + GetLoginData
-- 3rd Code Bio  : [b]IG:[FF3333]@Spideryt_1m.[00BFFF]TG:@SHAHNILRAZA
+- MASTER Gen Core : 2-step OB56 MajorRegister + MajorLogin + ChooseRegion + GetLoginData
+- 3rd Code Bio  : [b]IG:[FF3333]@MASTERyt_1m.[00BFFF]TG:@SHAHNILRAZA
 - 3rd Code Equip: ChooseEmote -> GiveAccountNewbieRoles -> ClaimAvatarProficiencyAward
                   -> ChooseHeadPic -> SelectPresetLoadout -> ClaimFreshSigninRewards
                   -> ChooseGameBagShow
@@ -107,14 +107,14 @@ class Config:
         "VN": "vi", "BR": "pt", "NA": "en", "TW": "zh",
     }
 
-    BRAND = "SPIDER"
+    BRAND = "MASTER"
     PASSWORD_PREFIX = "Shahnilraza"
     PASSWORD_TOTAL_LEN = 16
-    NICK_PREFIX = "SPIDER"
+    NICK_PREFIX = "MASTER"
 
-    # Bio & 7-Step Equip defaults (SPIDER branded)
-    BIO_TEXT = "[b]IG:[FF3333]@spideryt_1m.[00BFFF]TG:@shahnilraza"
-    BIO_FALLBACKS = ["SPIDER", "Free Fire"]
+    # Bio & 7-Step Equip defaults (MASTER branded)
+    BIO_TEXT = "[b]IG:[FF3333]@MASTERyt_1m.[00BFFF]TG:@shahnilraza"
+    BIO_FALLBACKS = ["MASTER", "Free Fire"]
     EMOTE_ID = 909000001
     NEWBIE_ROLE_ID = 3
     PROFICIENCY_AVATAR_ID = 102000007
@@ -281,7 +281,7 @@ DEVICES = [
     ("Poco M4 Pro 5G", "Android OS 12 / API-31 (SP1A.210812.016)", "Mali-G57 MC2", "OpenGL ES 3.2"),
 ]
 
-SPIDER_MODELS = [
+MASTER_MODELS = [
     "SM-S918B", "SM-S908B", "SM-S928B", "SM-S921B", "SM-S911B",
     "OnePlus 11", "OnePlus 10 Pro", "Pixel 7 Pro", "Pixel 7", "iQOO 11",
 ]
@@ -776,12 +776,12 @@ _SUPERSCRIPT_MAP = {
     "0": "\u2070", "1": "\u00b9", "2": "\u00b2", "3": "\u00b3", "4": "\u2074",
     "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079",
 }
-_NAME_BASE = "SPIDER"
+_NAME_BASE = "MASTER"
 _NAME_LEN = 12  # 6 base chars + 6 superscript digits
 
 
-def generate_random_name(prefix: str = "spider") -> str:
-    """Guest nickname: spider + six superscript digits (exactly 12 chars)."""
+def generate_random_name(prefix: str = "MASTER") -> str:
+    """Guest nickname: MASTER + six superscript digits (exactly 12 chars)."""
     suffix = "".join(random.choices(string.digits, k=_NAME_LEN - len(_NAME_BASE)))
     return _NAME_BASE + "".join(_SUPERSCRIPT_MAP[d] for d in suffix)
 
@@ -805,7 +805,7 @@ def _lang_for(region: str) -> str:
 def ua(region: str = "BD") -> str:
     reg = str(region or "BD").upper()
     lang = _lang_for(reg)
-    model = random.choice(SPIDER_MODELS)
+    model = random.choice(MASTER_MODELS)
     ver = random.choice(["11", "12", "13", "14"])
     return f"GarenaMSDK/4.0.44({model} ;Android {ver};{lang};{reg};app {APP_VERSION} {CLIENT_VERSION_CODE};)"
 
@@ -1140,7 +1140,7 @@ def build_login_and_data_payloads(
     return enc_ml, enc_ld
 
 
-# ==================== SPIDER REGISTRATION & LOGIN ====================
+# ==================== MASTER REGISTRATION & LOGIN ====================
 REG_HEADERS = {
     "Connection": "Keep-Alive",
     "Accept": "application/json",
@@ -1245,7 +1245,7 @@ def _register_global_direct(reg: str, password: str, name: str) -> Tuple[str, st
             5: 102000007, 6: 4, 7: 1, 13: 1,
             14: field14(open_id), 15: lang, 16: 2,
             20: Config.CLIENT_VERSION, 21: 1, 22: FIELD_22,
-            25: random.choice(SPIDER_MODELS), 26: reg,
+            25: random.choice(MASTER_MODELS), 26: reg,
         })
 
         reg_servers = []
@@ -2043,7 +2043,7 @@ def create_guest_account(
 def create_one(
     region: str = "BD",
     stop_evt=None,
-    prefix: str = "SPIDER",
+    prefix: str = "MASTER",
     custom_password: Optional[str] = None,
     output_filename: Optional[str] = None,
     active_mode: bool = True,
@@ -2077,7 +2077,7 @@ def generate_batch(
     region: str = "BD",
     workers: int = WORKER_COUNT,
     stop_evt=None,
-    prefix: str = "SPIDER",
+    prefix: str = "MASTER",
     active_mode: bool = True,
     bio_text: Optional[str] = None,
     output_filename: Optional[str] = None,
@@ -2138,13 +2138,13 @@ def generate_batch(
     return results[:count]
 
 
-# ==================== SPIDER COMPATIBILITY CLASS ====================
+# ==================== MASTER COMPATIBILITY CLASS ====================
 class AccountGenerator:
     @classmethod
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "SPIDER",
+        prefix: str = "MASTER",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -2169,7 +2169,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "IND",
-        prefix: str = "SPIDER",
+        prefix: str = "MASTER",
         active_mode: bool = True,
         callback=None,
         bio_text: Optional[str] = None,
@@ -2200,7 +2200,7 @@ if __name__ == "__main__":
     res = AccountGenerator.generate_batch(
         count=4,
         region="IND",
-        prefix="SPIDER",
+        prefix="MASTER",
         active_mode=True,
         callback=None,
     )
